@@ -1,0 +1,56 @@
+[package]
+name = "sec-filing-downloader"
+version = "0.1.0"
+edition = "2021"
+description = "High-performance SEC 10-K and 10-Q filing downloader"
+license = "MIT"
+
+[dependencies]
+# Async runtime
+tokio = { version = "1.35", features = ["full"] }
+
+# HTTP client
+reqwest = { version = "0.11", features = ["json", "gzip"] }
+
+# SQLite
+rusqlite = { version = "0.31", features = ["bundled"] }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# HTML parsing and text extraction
+scraper = "0.18"
+html2text = "0.12"
+
+# CLI
+clap = { version = "4.4", features = ["derive"] }
+
+# Rate limiting
+governor = "0.6"
+
+# Date/time
+chrono = { version = "0.4", features = ["serde"] }
+
+# Error handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Progress bars
+indicatif = "0.17"
+
+# Async utilities
+futures = "0.3"
+
+[[bin]]
+name = "sec-downloader"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
